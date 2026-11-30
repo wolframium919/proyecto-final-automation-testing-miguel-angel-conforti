@@ -1,10 +1,10 @@
-# Pruebas del carrito. Usan el fixture "inventario" (ya logueado).
+# Pruebas de las operaciones del carrito con una sesión iniciada.
 from pages.cart_page import CartPage
 
 
 def test_agregar_producto_al_carrito(inventario):
     """Agrega un producto y verifica que en el carrito aparezca con el mismo nombre y precio."""
-    # Guardo los datos del producto antes de agregarlo para compararlos después
+    # Conservar nombre y precio para verificar que el carrito muestre el producto correcto.
     nombre = inventario.nombre_primer_producto()
     precio = inventario.precio_primer_producto()
 

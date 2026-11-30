@@ -1,4 +1,4 @@
-# Page Object de la página de productos (la que aparece después del login).
+# Page Object del catálogo de productos.
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
@@ -7,7 +7,6 @@ from pages.base_page import BasePage
 class InventoryPage(BasePage):
     """Listado de productos de SauceDemo."""
 
-    # Localizadores
     TITULO = (By.CLASS_NAME, "title")
     PRODUCTOS = (By.CLASS_NAME, "inventory_item")
     NOMBRES = (By.CLASS_NAME, "inventory_item_name")

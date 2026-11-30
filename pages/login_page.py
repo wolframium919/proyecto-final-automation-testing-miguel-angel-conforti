@@ -1,4 +1,4 @@
-# Page Object de la página de login de SauceDemo.
+# Page Object de inicio de sesión de SauceDemo.
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
@@ -7,7 +7,6 @@ from pages.base_page import BasePage
 class LoginPage(BasePage):
     """Página de inicio de sesión: https://www.saucedemo.com/"""
 
-    # Localizadores: dónde está cada elemento en la página
     URL = "https://www.saucedemo.com/"
     CAMPO_USUARIO = (By.ID, "user-name")
     CAMPO_CONTRASENA = (By.ID, "password")

@@ -1,15 +1,14 @@
-# Pruebas de API contra JSONPlaceholder (https://jsonplaceholder.typicode.com).
-# Es una API pública de práctica: simula las operaciones pero no guarda los datos,
-# por eso no armé un flujo de "crear y luego consultar".
+# Pruebas contra JSONPlaceholder, una API de ejemplo que simula las operaciones
+# de escritura sin persistir los cambios.
 import pytest
 import requests
 
 from utils.logger import obtener_logger
 
 BASE_URL = "https://jsonplaceholder.typicode.com"
-# Agrego un User-Agent porque algunos servicios rechazan pedidos sin él
+# Identificar las solicitudes de prueba con un User-Agent.
 HEADERS = {"User-Agent": "Mozilla/5.0 (automation-tests)"}
-# Timeout para que un test no quede colgado si la API no responde
+# Límite de espera para evitar que una solicitud quede bloqueada.
 TIMEOUT = 10
 
 log = obtener_logger("api")
@@ -22,7 +21,7 @@ def test_get_post_existente():
     assert r.status_code == 200
     cuerpo = r.json()
     assert cuerpo["id"] == 1
-    # Verifico que estén todas las claves esperadas
+    # Comprobar que la respuesta incluya todos los campos esperados.
     assert {"userId", "id", "title", "body"} <= cuerpo.keys()
 
 
@@ -38,7 +37,7 @@ def test_post_crea_recurso():
     payload = {"title": "titulo", "body": "contenido", "userId": 1}
     log.info("POST /posts %s", payload)
     r = requests.post(f"{BASE_URL}/posts", json=payload, headers=HEADERS, timeout=TIMEOUT)
-    assert r.status_code == 201  # 201 = creado
+    assert r.status_code == 201
     cuerpo = r.json()
     assert cuerpo["title"] == payload["title"]
     assert cuerpo["body"] == payload["body"]

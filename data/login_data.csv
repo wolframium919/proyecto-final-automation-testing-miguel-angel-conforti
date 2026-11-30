@@ -1,5 +1,9 @@
-usuario,contrasena,exito,mensaje_error
-standard_user,secret_sauce,true,
-locked_out_user,secret_sauce,false,"Epic sadface: Sorry, this user has been locked out."
-standard_user,clave_incorrecta,false,Epic sadface: Username and password do not match any user in this service
-,secret_sauce,false,Epic sadface: Username is required
+caso,usuario,contrasena,resultado
+usuario_valido,standard_user,secret_sauce,exitoso
+usuario_con_fallas,problem_user,secret_sauce,exitoso
+usuario_bloqueado,locked_out_user,secret_sauce,bloqueado
+usuario_inexistente_pepito,pepito,clave123,credenciales_invalidas
+usuario_inexistente_mariana,mariana,mi_clave_2026,credenciales_invalidas
+clave_incorrecta,standard_user,clave_equivocada,credenciales_invalidas
+usuario_vacio,,secret_sauce,usuario_requerido
+clave_vacia,standard_user,,clave_requerida

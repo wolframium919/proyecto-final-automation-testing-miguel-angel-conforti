@@ -18,6 +18,18 @@ logger = logging.getLogger("conftest")
 def driver():
     """Navegador nuevo por test (los tests son independientes). HEADLESS=1 para CI."""
     opciones = Options()
+    # Evita el popup de Chrome "Cambia la contraseña" (filtración de datos),
+    # que le roba el foco a la página y hace fallar los tests de forma intermitente
+    opciones.add_experimental_option("prefs", {
+        "credentials_enable_service": False,
+        "profile.password_manager_enabled": False,
+        "profile.password_manager_leak_detection": False,
+        "safebrowsing.enabled": False,
+    })
+    opciones.add_experimental_option("excludeSwitches", ["enable-automation"])
+    opciones.add_argument("--incognito")
+    opciones.add_argument("--disable-save-password-bubble")
+    opciones.add_argument("--disable-features=PasswordLeakDetection,PasswordCheck,SafetyCheck")
     if os.getenv("HEADLESS") == "1":
         opciones.add_argument("--headless=new")
         opciones.add_argument("--window-size=1920,1080")

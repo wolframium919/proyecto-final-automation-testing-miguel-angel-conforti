@@ -1,6 +1,5 @@
-# Clase base de todos los Page Objects.
-# Junta las acciones comunes (esperar, hacer clic, escribir, leer texto) para
-# no repetirlas en cada página. Todas usan esperas explícitas, nunca time.sleep.
+# Operaciones compartidas para interactuar con los elementos de cada página.
+# Las esperas explícitas sincronizan las acciones con la carga de la interfaz.
 from selenium.common.exceptions import (
     ElementClickInterceptedException,
     ElementNotInteractableException,
@@ -13,8 +12,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 from utils.logger import obtener_logger
 
-# Errores que aparecen cuando la página todavía se está dibujando.
-# En vez de fallar, la espera los ignora y vuelve a intentar.
+# Excepciones transitorias que pueden producirse mientras se actualiza el DOM.
+# WebDriverWait vuelve a intentar la condición cuando ocurre alguna de ellas.
 ERRORES_TRANSITORIOS = (
     NoSuchElementException,
     StaleElementReferenceException,
@@ -28,9 +27,9 @@ class BasePage:
 
     def __init__(self, driver):
         self.driver = driver
-        # Espera máxima de 10 segundos; reintenta si ocurre un error transitorio
+        # Espera compartida para las interacciones de esta página.
         self.espera = WebDriverWait(driver, 10, ignored_exceptions=ERRORES_TRANSITORIOS)
-        # Cada página tiene su logger con el nombre de la clase (LoginPage, CartPage...)
+        # Identificar los registros con el nombre del Page Object.
         self.log = obtener_logger(self.__class__.__name__)
 
     def esperar_visible(self, locator):
@@ -61,7 +60,7 @@ class BasePage:
             try:
                 driver.find_element(*locator).click()
             except WebDriverException:
-                pass  # si falla este intento, se prueba de nuevo en el siguiente ciclo
+                pass  # El siguiente ciclo de espera realizará un nuevo intento.
             return False
 
         self.espera.until(_intentar)

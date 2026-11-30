@@ -1,4 +1,4 @@
-# Fixtures que usan solo los tests de UI.
+# Fixtures compartidos por las pruebas de interfaz.
 import pytest
 
 from pages.inventory_page import InventoryPage
@@ -17,6 +17,6 @@ def inventario(driver):
     login.iniciar_sesion("standard_user", "secret_sauce")
 
     pagina = InventoryPage(driver)
-    # Si el login falló, corto acá con un error claro en vez de seguir
+    # Detener la prueba si el catálogo no se carga después del inicio de sesión.
     assert pagina.esta_cargada()
     return pagina

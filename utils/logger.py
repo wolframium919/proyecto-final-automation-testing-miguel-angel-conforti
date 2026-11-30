@@ -1,4 +1,4 @@
-# Logger compartido por las páginas y los tests.
+# Logger utilizado por las páginas y las pruebas.
 import logging
 
 

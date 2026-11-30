@@ -1,4 +1,4 @@
-# Pruebas de la página de productos. Usan el fixture "inventario" (ya logueado).
+# Pruebas del catálogo y del ordenamiento de productos.
 
 
 def test_catalogo_muestra_productos(inventario):

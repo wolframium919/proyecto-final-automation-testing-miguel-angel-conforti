@@ -1,4 +1,4 @@
-# Page Object de la página del carrito.
+# Page Object del carrito de compras.
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
@@ -7,7 +7,6 @@ from pages.base_page import BasePage
 class CartPage(BasePage):
     """Carrito de compras de SauceDemo."""
 
-    # Localizadores
     ITEMS = (By.CLASS_NAME, "cart_item")
     NOMBRES = (By.CLASS_NAME, "inventory_item_name")
     PRECIOS = (By.CLASS_NAME, "inventory_item_price")
@@ -33,7 +32,7 @@ class CartPage(BasePage):
     def remover_item(self):
         """Quita el producto del carrito y espera a que desaparezca de la lista."""
         self.log.info("Removiendo item del carrito")
-        # Uso click_hasta para no contar los items antes de que la página se actualice
+        # Esperar a que el producto desaparezca antes de comprobar el contenido del carrito.
         self.click_hasta(
             self.BOTON_REMOVER,
             lambda d: len(d.find_elements(*self.ITEMS)) == 0,

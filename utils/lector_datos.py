@@ -1,8 +1,8 @@
-# Lectura de datos de prueba desde archivos CSV.
+# Carga de datos de prueba desde archivos CSV.
 import csv
 import os
 
-# Ruta a la carpeta data/, que está al lado de utils/
+# Resolver la carpeta data desde la ubicación de este módulo.
 RUTA_DATA = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
 
 

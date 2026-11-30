@@ -1,4 +1,4 @@
-# Page Object del proceso de checkout (datos del comprador y confirmación).
+# Page Object del proceso de compra y su confirmación.
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
@@ -7,7 +7,6 @@ from pages.base_page import BasePage
 class CheckoutPage(BasePage):
     """Pantallas de checkout de SauceDemo."""
 
-    # Localizadores
     NOMBRE = (By.ID, "first-name")
     APELLIDO = (By.ID, "last-name")
     CODIGO_POSTAL = (By.ID, "postal-code")
